@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#EDEEE8">
+  <title>Controle da motocicleta</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="top-row">
+      <h1 class="brand">Controle da motocicleta</h1>
+      <button id="headerAddPayment" class="btn-primary" type="button">Registrar pagamento</button>
+    </div>
+    <nav class="tabs" aria-label="Seções">
+      <button class="tab active" data-view="dashboard" type="button">Mês</button>
+      <button class="tab" data-view="payments" type="button">Parcelas</button>
+      <button class="tab" data-view="contract" type="button">Acordo</button>
+      <button class="tab" data-view="backup" type="button">Backup</button>
+    </nav>
+  </header>
+
+  <main class="page">
+    <section id="dashboardView" data-section="dashboard"></section>
+    <section id="paymentsView" class="hidden" data-section="payments"></section>
+    <section id="contractView" class="hidden" data-section="contract"></section>
+    <section id="backupView" class="hidden" data-section="backup"></section>
+  </main>
+
+  <div id="paymentModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="paymentModalTitle">
+    <button class="modal-backdrop modal-scrim" aria-label="Fechar"></button>
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h2 id="paymentModalTitle">Novo pagamento</h2>
+        <button class="modal-backdrop btn-secondary" type="button">Fechar</button>
+      </div>
+      <form id="paymentForm" class="modal-form">
+        <input type="hidden" id="paymentId">
+        <div class="grid-2">
+          <div>
+            <label class="label" for="installmentNumber">Parcela</label>
+            <select id="installmentNumber" class="field" required></select>
+          </div>
+          <div>
+            <label class="label" for="amountPaid">Valor pago</label>
+            <div class="money">
+              <span>R$</span>
+              <input id="amountPaid" class="field" type="number" min="0" step="0.01" value="625.00" required>
+            </div>
+          </div>
+          <div>
+            <label class="label" for="paymentDate">Data efetiva</label>
+            <input id="paymentDate" class="field" type="date" required>
+          </div>
+          <div>
+            <label class="label" for="paymentTime">Hora</label>
+            <input id="paymentTime" class="field" type="time" required>
+          </div>
+          <div>
+            <label class="label" for="paymentMethod">Forma de pagamento</label>
+            <select id="paymentMethod" class="field" required>
+              <option value="PIX">PIX</option>
+              <option value="Transferencia bancaria">Transferência bancária</option>
+              <option value="Dinheiro">Dinheiro</option>
+              <option value="Outra forma">Outra forma</option>
+            </select>
+          </div>
+          <div>
+            <label class="label" for="receiptFile">Comprovante</label>
+            <input id="receiptFile" class="field" type="file" accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf">
+          </div>
+        </div>
+        <div>
+          <label class="label" for="paymentNotes">Observações</label>
+          <textarea id="paymentNotes" class="field" rows="3" placeholder="Opcional"></textarea>
+        </div>
+        <div id="paymentWarning" class="note hidden"></div>
+        <div class="form-actions">
+          <button type="button" class="modal-backdrop btn-secondary">Cancelar</button>
+          <button id="savePayment" type="submit" class="btn-primary">Salvar pagamento</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
